@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InnovateCorp Support Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Design tokens */
+:root{--bg:#030710;--bg-raised:#0D1322;--bg-inset:#161F34;--line:rgba(255,255,255,.10);--line-strong:#2F4B68;--text:#fff;--text-body:#C5D2E0;--text-muted:#8FA3B8;
+--sky:#7FC8FF;--sky-200:#CCE9FF;--sky-100:#E5F4FF;--sky-ink:#030710;--steel:#40668D;--blue:#006DDD;--violet:#BEB4FD;--orange:#EAA990;--mint:#7EE2B8;--rose:#F2A3AD;
+--sans:"Manrope","Inter","SF Pro Display","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text-body);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
+.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono)}
+.strip{background:var(--blue);color:#fff;text-align:center;font-size:13px;padding:6px 16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:20;background:rgba(3,7,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0}
+.bar{display:flex;align-items:center;gap:28px;border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:500;color:var(--text);letter-spacing:-.01em}
+nav{display:flex;gap:26px;flex:1;justify-content:center}
+.navitem{font:400 13px var(--mono);color:var(--text-muted)}.navitem.on{color:var(--text)}
+.who{display:flex;align-items:center;gap:10px;font:400 13px var(--mono);color:var(--text);border:1px solid var(--line-strong);border-radius:6px;padding:8px 12px}
+.who i{width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+
+.hero{position:relative;padding:56px 0 40px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .curves{position:absolute;right:-60px;top:-20px;width:720px;height:340px;opacity:.9;pointer-events:none}
+.curves path{fill:none;stroke:var(--sky);stroke-width:1.1;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.eyebrow{display:flex;align-items:center;gap:10px;font:400 13px var(--mono);color:var(--sky);margin-bottom:14px}
+h1{margin:0;font-size:56px;font-weight:400;letter-spacing:-.03em;line-height:1.02;color:var(--sky);position:relative}
+.hero p{max-width:520px;margin:18px 0 26px;font-size:17px;color:var(--text-body);position:relative}
+.cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid transparent;font:500 14px var(--mono);transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.primary{background:var(--sky-200);color:var(--sky-ink)}.btn.primary:hover:not([disabled]){background:var(--sky-100)}
+.btn.ghost{border-color:var(--line-strong);color:var(--text)}.btn.ghost:hover:not([disabled]){border-color:var(--sky);color:var(--sky)}
+.btn.reject{border-color:rgba(242,163,173,.45);color:var(--rose)}.btn.reject:hover:not([disabled]){border-color:var(--rose);background:rgba(242,163,173,.08)}
+.status{display:flex;align-items:center;gap:10px;font:400 13px var(--mono);color:var(--text-muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--steel);flex:none}
+.dot.live{background:var(--sky);box-shadow:0 0 12px var(--sky);animation:beat 1.2s ease-in-out infinite}
+.dot.wait{background:var(--violet);box-shadow:0 0 12px var(--violet)}.dot.ok{background:var(--mint)}
+@keyframes beat{50%{opacity:.35}}
+
+/* Blueprint workflow */
+.flow{display:flex;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:70px;z-index:10;background:rgba(3,7,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.node{position:relative;flex:none;min-width:118px;text-align:center;padding:11px 12px;border-radius:4px;font:400 13px var(--mono);border:1px solid var(--line-strong);color:var(--text-muted);background:var(--bg);transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.node small{display:block;font-size:11px;opacity:.75;margin-top:1px}
+.node.pill{border-radius:999px}
+.link{flex:1 1 20px;min-width:20px;height:0;border-top:1.5px dotted var(--steel);position:relative;opacity:.6;transition:opacity .3s,border-color .3s}
+.link::after{content:"";position:absolute;right:-3px;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--steel);transition:background .3s}
+.link.done{border-top-style:solid;border-color:var(--sky);opacity:1}.link.done::after{background:var(--sky)}
+.node.done{background:var(--sky-200);border-color:var(--sky-200);color:var(--sky-ink)}
+.node.active{background:var(--sky-100);border-color:var(--sky-100);color:var(--sky-ink);box-shadow:0 0 28px rgba(127,200,255,.55);animation:breathe 1.8s ease-in-out infinite}
+.node.human.done{background:var(--violet);border-color:var(--violet)}
+.node.human.active{background:var(--violet);border-color:var(--violet);box-shadow:0 0 30px rgba(190,180,253,.6)}
+.node.skipped{opacity:.4}.node.skipped small::after{content:" (skipped)"}
+@keyframes breathe{50%{box-shadow:0 0 12px rgba(127,200,255,.25)}}
+
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;align-items:start}
+@media (max-width:1023px){main{grid-template-columns:1fr}nav{display:none}h1{font-size:40px}.hero .curves{opacity:.35}}
+.side{padding:32px 32px 32px 0;border-right:1px solid var(--line);position:sticky;top:160px;max-height:calc(100vh - 160px);overflow:auto}
+@media (max-width:1023px){.side{position:static;max-height:none;border-right:0;padding-right:0;border-bottom:1px solid var(--line)}}
+h2{margin:0 0 12px;font:400 12px var(--mono);letter-spacing:.04em;color:var(--text-muted)}
+.search{position:relative;margin-bottom:10px}
+.search .icon{position:absolute;left:11px;top:12px;color:var(--text-muted)}
+.field{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg-raised);color:var(--text);transition:border-color .2s}
+.field:hover{border-color:var(--line-strong)}
+.search .field{padding-left:36px}
+textarea.field{min-height:96px;resize:vertical}
+.tickets{display:flex;flex-direction:column;gap:2px;margin-bottom:28px}
+.ticket{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:9px 10px;transition:background .2s,border-color .2s}
+.ticket:hover{background:var(--bg-raised)}
+.ticket.sel{background:var(--bg-raised);border-color:var(--sky)}
+.ticket .t{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--text)}
+.ticket .id{font:400 12px var(--mono);color:var(--sky);flex:none}
+.ticket .m{font:400 12px var(--mono);color:var(--text-muted);margin:1px 0 0 37px}
+label{display:block;font:400 12px var(--mono);color:var(--text-muted);margin:12px 0 5px}
+.help{font-size:12px;color:var(--text-muted);margin:10px 0 0}
+
+/* Feed as a rail with dots */
+.feedwrap{padding:32px 0 48px 40px;position:relative;min-height:60vh}
+.feedwrap::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--line)}
+@media (max-width:1023px){.feedwrap{padding-left:28px}.feedwrap::before{left:6px}}
+#feed{display:flex;flex-direction:column;gap:16px}
+.ev{scroll-margin-top:180px;position:relative;background:var(--bg-raised);border:1px solid var(--line);border-radius:16px;padding:20px 22px;animation:rise .5s var(--ease) both}
+.ev::before{content:"";position:absolute;left:-30px;top:26px;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px var(--bg)}
+@media (max-width:1023px){.ev::before{left:-26px}}
+.ev.code::before{background:var(--steel)}.ev.person::before{background:var(--violet)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.head .icon{width:22px;height:22px;color:var(--sky)}.ev.code .head .icon{color:var(--text-muted)}.ev.person .head .icon{color:var(--violet)}
+h3{margin:0;font-size:22px;font-weight:400;letter-spacing:-.02em;color:var(--text)}
+.kind{margin-left:auto;font:400 12px var(--mono);color:var(--text-muted)}
+.kv{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:7px;font:400 12.5px var(--mono);border:1px solid var(--line-strong);border-radius:999px;padding:3px 11px;color:var(--text);overflow-wrap:anywhere}
+.chip b{font-weight:400;color:var(--text-muted)}
+.chip.good{border-color:rgba(126,226,184,.5);color:var(--mint)}.chip.warn{border-color:rgba(234,169,144,.55);color:var(--orange)}.chip.bad{border-color:rgba(242,163,173,.55);color:var(--rose)}
+.note{color:var(--text-muted);font-size:14.5px;margin:10px 0 0;max-width:75ch}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;border-left:1px solid var(--line-strong);padding:2px 0 2px 16px;margin-top:14px;font-size:15px;color:var(--text-body);max-width:75ch}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 var(--mono);color:var(--text-body);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0 0}
+details{margin-top:12px}summary{cursor:pointer;font:400 12.5px var(--mono);color:var(--sky);width:fit-content}
+.skeleton{display:flex;align-items:center;gap:12px;font:400 13px var(--mono);color:var(--text-muted);padding:6px 0}
+.skeleton i{flex:1;max-width:260px;height:1px;background:linear-gradient(90deg,transparent,var(--sky),transparent);background-size:200% 100%;animation:sweep 1.4s linear infinite}
+@keyframes sweep{from{background-position:200% 0}to{background-position:-200% 0}}
+.review{border-color:var(--violet);box-shadow:0 0 44px -10px rgba(190,180,253,.55)}
+.review h3{color:var(--violet)}
+.ask{font-size:19px;color:var(--text);margin:14px 0 2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:18px}
+.amount label{margin:0 0 5px}.amount .field{width:140px;min-height:44px;font-family:var(--mono)}
+.outcome{scroll-margin-top:180px;position:relative;display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.01em;padding:4px 0;animation:rise .5s var(--ease) both}
+.outcome .icon{width:22px;height:22px}
+.outcome.auto{color:var(--mint)}.outcome.approved{color:var(--violet)}.outcome.escalated{color:var(--orange)}.outcome.error{color:var(--rose)}
+.empty{color:var(--text-muted);font-size:15px;max-width:46ch}
+.empty b{display:block;color:var(--text);font-size:26px;font-weight:400;letter-spacing:-.02em;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font:400 12px var(--mono);color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.curves path{stroke-dashoffset:0}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-8h6v8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+</defs></svg>
+<div class="strip mono">Demo environment with seeded accounts. Every run is traced in LangSmith.</div>
+<header><div class="wrap"><div class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#CCE9FF"/><path d="M8 23l8-7 8-7" fill="none" stroke="#030710" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="23" r="2.6" fill="#030710"/><circle cx="16" cy="16" r="2.6" fill="#030710"/><circle cx="24" cy="9" r="2.6" fill="#030710"/></svg>
+    InnovateCorp
+  </div>
+  <nav aria-label="Sections"><span class="navitem on">billing tickets</span><span class="navitem">review queue</span><span class="navitem">policies</span><span class="navitem">traces</span></nav>
+  <div class="who"><i aria-hidden="true"></i>support lead on duty</div>
+</div></div></header>
+
+<div class="wrap">
+  <section class="hero" aria-labelledby="h-run">
+    <svg class="curves" viewBox="0 0 720 340" aria-hidden="true" id="curves"></svg>
+    <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>support desk / billing agents</div>
+    <h1 id="h-run">Resolve billing tickets,<br>safely</h1>
+    <p>Four AI agents read, research, draft and check. Policy limits are enforced in code. You approve anything risky before it happens.</p>
+    <div class="cta">
+      <button class="btn primary" id="run"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Run this ticket</button>
+      <div class="status" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status">Pick a ticket below, or write one.</span></div>
+    </div>
+  </section>
+  <div class="flow" id="steps" aria-label="Workflow progress"></div>
+  <main>
+    <aside class="side">
+      <h2 id="h-tickets">test tickets</h2>
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="filter" style="position:absolute;left:-9999px">Filter tickets</label><input class="field" id="filter" type="search" placeholder="Filter by word or category" autocomplete="off"></div>
+      <div class="tickets" id="tickets"></div>
+      <h2 id="h-own">or write your own</h2>
+      <label for="email">from (verified sender)</label><input class="field" id="email" type="email" autocomplete="off" value="eve@embercoffee.example">
+      <label for="subject">subject</label><input class="field" id="subject" autocomplete="off">
+      <label for="body">message</label><textarea class="field" id="body"></textarea>
+      <p class="help">Seeded senders: alice@acmerobotics, ben@brightleaf, cara@corvidlabs, dan@deltafreight, eve@embercoffee, finn@fjord, gia@glasswing, hal@harborlegal (all ending in .example).</p>
+    </aside>
+    <div class="feedwrap"><div id="feed"><div class="empty"><b>Nothing running yet</b>Each agent's work appears here as it happens. If policy needs a person, you will be asked to decide.</div></div></div>
+  </main>
+  <footer>InnovateCorp support desk. Built on LangGraph. Traced and evaluated in LangSmith.</footer>
+</div>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const STAGES = [["triage","triage","agent","rect"],["research","research","agent","rect"],["resolution","resolution","agent","rect"],["qa","qa","agent","rect"],["approval_gate","approval gate","code","rect"],["human_review","human review","person","pill"],["execute","execute","code","pill"]];
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const icon = (id) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "icon"); s.setAttribute("aria-hidden", "true"); const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#" + id); s.append(u); return s; };
+const api = (path, body) => fetch(path, { method: body ? "POST" : "GET", headers: { "X-Demo-Token": TOKEN, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined }).then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.error || "request failed"); return j; });
+const usd = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
+const words = (s) => String(s).replace(/_/g, " ").replace("risk:", "risk: ");
+let thread = null, seen = 0, timer = null, selected = null, all = [];
+
+(function curves() { // a bundle of thin lines that fan out and converge
+  const svg = $("curves");
+  for (let i = 0; i < 14; i++) { const y = 170 + (i - 6.5) * 22, p = document.createElementNS(NS, "path"); p.setAttribute("d", `M0 170 C 180 170, 200 ${y}, 360 ${y} S 560 170, 720 170`); p.style.opacity = String(0.25 + 0.75 * (1 - Math.abs(i - 6.5) / 7)); p.style.animationDelay = (i * 40) + "ms"; svg.append(p); }
+})();
+function setStatus(text, kind) { $("status").textContent = text; $("dot").className = "dot" + (kind ? " " + kind : ""); }
+function drawSteps() {
+  const p = $("steps"); p.textContent = "";
+  STAGES.forEach(([id, label, kind, shape], i) => {
+    if (i) { const l = el("div", "link"); l.id = "ln-" + id; p.append(l); }
+    const n = el("div", "node" + (shape === "pill" ? " pill" : "") + (kind === "person" ? " human" : "")); n.id = "st-" + id; n.append(label, el("small", null, kind)); p.append(n);
+  });
+}
+function mark(id, state) {
+  const s = $("st-" + id); if (!s) return; s.classList.remove("done", "active", "skipped"); if (state) s.classList.add(state);
+  const l = $("ln-" + id); if (l) l.classList.toggle("done", state === "done" || state === "active" || state === "skipped");
+}
+function chip(label, value, cls) { const c = el("span", "chip" + (cls ? " " + cls : "")); if (label) c.append(el("b", null, label)); c.append(value); return c; }
+function skeleton(text) { clearSkeleton(); const s = el("div", "skeleton"); s.id = "skeleton"; s.append(el("span", "dot live"), text, el("i")); $("feed").append(s); }
+function clearSkeleton() { const s = $("skeleton"); if (s) s.remove(); }
+function card(title, kindLabel, ic, cls) {
+  clearSkeleton();
+  const c = el("section", "ev" + (cls ? " " + cls : "")), h = el("div", "head");
+  h.append(icon(ic), el("h3", null, title), el("span", "kind", kindLabel)); c.append(h); $("feed").append(c); return c;
+}
+function showTicket(t) { // the customer's message, shown when a ticket is picked and kept as the first card of a run
+  const c = card("Ticket " + t.id, "from the customer", "i-user"), kv = el("div", "kv");
+  kv.append(chip("from", t.from_email)); if (t.category) kv.append(chip("category", words(t.category)));
+  c.append(kv, el("p", "ask", t.subject), el("div", "text", t.body));
+}
+function settle(node) { node.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
+
+function render(ev) {
+  const d = ev.data;
+  if (ev.node === "triage") {
+    const t = d.triage, c = card("Triage", "ai agent", "i-tag"), kv = el("div", "kv");
+    kv.append(chip("intent", words(t.intent)), chip("urgency", t.urgency), chip("sentiment", t.sentiment));
+    (t.risk_flags || []).forEach((f) => kv.append(chip("risk", words(f), "bad")));
+    c.append(kv, el("p", "note", t.summary)); mark("triage", "done"); mark("research", "active"); skeleton("research agent is reading the account and policy");
+  } else if (ev.node === "research") {
+    const c = card("Research", "ai agent, read-only tools", "i-search"), kv = el("div", "kv");
+    d.evidence.forEach((e) => kv.append(chip(null, e.split(":")[0])));
+    c.append(kv, el("div", "text", d.findings.replace(/\*\*|`/g, "")));
+    const det = el("details"); det.append(el("summary", null, "show the raw evidence the other agents see")); d.evidence.forEach((e) => det.append(el("pre", null, e))); c.append(det);
+    mark("research", "done"); mark("resolution", "active"); skeleton("resolution agent is drafting a reply and an action");
+  } else if (ev.node === "resolution") {
+    const p = d.proposal, c = card("Proposed resolution", "ai agent, nothing executed yet", "i-pen"), kv = el("div", "kv");
+    kv.append(chip("action", words(p.action), p.action === "escalate" ? "warn" : ""));
+    if (p.invoice_id) kv.append(chip("invoice", p.invoice_id));
+    if (p.amount != null) kv.append(chip("amount", usd(p.amount)));
+    (p.policy_refs || []).forEach((r) => kv.append(chip("policy", r)));
+    c.append(kv, el("div", "text", p.reply));
+    const det = el("details"); det.append(el("summary", null, "show the internal rationale (never sent to the customer)"), el("pre", null, p.rationale)); c.append(det);
+    mark("resolution", "done"); mark("qa", "active"); skeleton("qa agent is checking policy, facts and tone");
+  } else if (ev.node === "qa") {
+    const q = d.qa, ok = q.policy_compliant && q.grounded && q.tone_ok, c = card("QA review", "ai agent", "i-shield"), kv = el("div", "kv");
+    [["policy", q.policy_compliant], ["grounding", q.grounded], ["tone", q.tone_ok]].forEach(([n, v]) => kv.append(chip(n, v ? "passed" : "failed", v ? "good" : "bad")));
+    c.append(kv); (q.issues || []).forEach((i) => c.append(el("p", "note", "Sent back: " + i)));
+    mark("qa", "done"); const back = !ok && d.revisions <= 1; mark(back ? "resolution" : "approval_gate", "active"); if (back) skeleton("resolution agent is revising the draft");
+  } else if (ev.node === "approval_gate") {
+    const r = d.approval_reasons || [], c = card("Approval gate", "code, not a model", "i-gate", "code"), kv = el("div", "kv");
+    if (r.length) r.forEach((x) => kv.append(chip("reason", words(x), "warn"))); else kv.append(chip(null, "within policy limits", "good"));
+    c.append(kv, el("p", "note", r.length ? "A person must review. Nothing has been executed." : "No reason to involve a person. Executing automatically."));
+    mark("approval_gate", "done"); if (r.length) mark("human_review", "active"); else { mark("human_review", "skipped"); mark("execute", "active"); }
+  } else if (ev.node === "human_review_request") {
+    clearSkeleton();
+    const p = d.proposal, box = el("section", "ev person review"); box.id = "review"; box.setAttribute("aria-label", "Your decision is needed");
+    const h = el("div", "head"); h.append(icon("i-user"), el("h3", null, "Your decision is needed"), el("span", "kind", "run paused")); box.append(h);
+    const kv = el("div", "kv"); d.reasons.forEach((x) => kv.append(chip("why", words(x), "warn"))); box.append(kv);
+    box.append(el("p", "ask", "Proposed: " + words(p.action) + (p.invoice_id ? " on " + p.invoice_id : "") + (p.amount != null ? " for " + usd(p.amount) : "")), el("p", "note", p.rationale));
+    const row = el("div", "actions"), ok = el("button", "btn primary"); ok.append(icon("i-check"), "Approve"); ok.onclick = () => decide("approve"); row.append(ok);
+    if (p.amount != null) {
+      const wrap = el("div", "amount"), lab = el("label", null, "amount (usd)"), amt = el("input", "field"); amt.id = "amt"; lab.htmlFor = "amt"; amt.type = "number"; amt.step = "0.01"; amt.min = "0.01"; amt.value = p.amount;
+      wrap.append(lab, amt); const ed = el("button", "btn ghost", "Approve this amount"); ed.onclick = () => decide("edit", parseFloat(amt.value)); row.append(wrap, ed);
+    }
+    const rej = el("button", "btn reject"); rej.append(icon("i-x"), "Reject"); rej.onclick = () => decide("reject"); row.append(rej);
+    box.append(row); $("feed").append(box); settle(box); ok.focus({ preventScroll: true });
+  } else if (ev.node === "human_decision") {
+    const r = $("review"); if (r) r.remove();
+    const c = card("Human review", "person", "i-user", "person"); c.append(chip("decision", d.decision + (d.amount != null ? ", amount " + usd(d.amount) : "")));
+    skeleton("applying the decision");
+  } else if (ev.node === "human_review") {
+    mark("human_review", "done"); mark("execute", "active");
+  } else if (ev.node === "execute") {
+    clearSkeleton();
+    const labels = { resolved_auto: ["Resolved automatically. No person was needed.", "auto", "i-check"], resolved_with_approval: ["Resolved after your approval.", "approved", "i-check"], escalated: ["Escalated to a person. No account action was taken.", "escalated", "i-alert"] };
+    const [text, cls, ic] = labels[d.status] || [d.status, "auto", "i-check"];
+    const o = el("div", "outcome " + cls); o.append(icon(ic), text); $("feed").append(o);
+    const c = card("Execute", "code, the only writer", "i-zap", "code"), a = d.executed_action, kv = el("div", "kv");
+    kv.append(chip("executed", words(a.type))); if (a.invoice_id) kv.append(chip("invoice", a.invoice_id)); if (a.amount != null) kv.append(chip("amount", usd(a.amount)));
+    c.append(kv, el("p", "note", "Reply sent to the customer"), el("div", "text", d.final_reply)); mark("execute", "done"); settle(o);
+  } else if (ev.node === "ledger") {
+    const c = card("Billing ledger", "system of record", "i-db", "code"); c.append(el("pre", null, d.length ? JSON.stringify(d, null, 2) : "No entries. Nothing was changed."));
+  } else if (ev.node === "error") {
+    clearSkeleton(); const o = el("div", "outcome error"); o.setAttribute("role", "alert"); o.append(icon("i-alert"), d); $("feed").append(o);
+  }
+}
+
+function finish(text, kind) { clearInterval(timer); timer = null; $("run").disabled = false; clearSkeleton(); setStatus(text, kind); }
+async function poll() {
+  try {
+    const r = await api("/api/run?thread=" + thread + "&since=" + seen);
+    r.events.forEach(render); seen += r.events.length;
+    if (r.status === "waiting") setStatus("Paused. Waiting for your decision.", "wait");
+    else if (r.status === "running") setStatus("Agents are working", "live");
+    else if (r.status === "done") finish("Finished. The full trace is in LangSmith, project innovatecorp-billing-support.", "ok");
+    else finish("The run stopped with an error.", "");
+  } catch (e) { finish("Lost contact with the server. Check the terminal and try again.", ""); }
+}
+async function decide(decision, amount) {
+  if (decision === "edit" && !(amount > 0)) { setStatus("Enter an amount greater than zero.", "wait"); return; }
+  document.querySelectorAll("#review button").forEach((b) => { b.disabled = true; });
+  try { await api("/api/review", { thread, decision, amount }); setStatus("Applying your decision", "live"); }
+  catch (e) { setStatus(e.message, "wait"); document.querySelectorAll("#review button").forEach((b) => { b.disabled = false; }); }
+}
+async function run() {
+  const ticket = { id: selected ? selected.id : "WEB", from_email: $("email").value, subject: $("subject").value, body: $("body").value };
+  if (!ticket.from_email.trim() || !ticket.subject.trim() || !ticket.body.trim()) { setStatus("Pick a ticket, or fill in sender, subject and message.", ""); return; }
+  $("feed").textContent = ""; showTicket(selected || ticket); drawSteps(); seen = 0; $("run").disabled = true;
+  try { thread = (await api("/api/run", { ticket })).thread; } catch (e) { $("run").disabled = false; setStatus(e.message, ""); return; }
+  mark("triage", "active"); setStatus("Agents are working", "live"); skeleton("triage agent is reading the ticket"); timer = setInterval(poll, 700);
+}
+function pick(t, btn) {
+  selected = t; document.querySelectorAll(".ticket").forEach((b) => { b.classList.remove("sel"); b.setAttribute("aria-pressed", "false"); });
+  if (btn) { btn.classList.add("sel"); btn.setAttribute("aria-pressed", "true"); }
+  $("email").value = t.from_email; $("subject").value = t.subject; $("body").value = t.body; setStatus("Ready: " + t.id + ", " + t.subject, "");
+  if (!timer) { $("feed").textContent = ""; drawSteps(); showTicket(t); }
+}
+function listTickets(filter) {
+  const q = (filter || "").toLowerCase(), box = $("tickets"); box.textContent = "";
+  const shown = all.filter((t) => !q || (t.id + " " + t.subject + " " + t.category + " " + t.from_email + " " + t.body).toLowerCase().includes(q));
+  for (const t of shown) {
+    const on = selected && selected.id === t.id, b = el("button", "ticket" + (on ? " sel" : "")); b.type = "button"; b.dataset.id = t.id; b.setAttribute("aria-pressed", on ? "true" : "false");
+    const top = el("div", "t"); top.append(el("span", "id", t.id), t.subject);
+    b.append(top, el("div", "m", words(t.category))); b.onclick = () => pick(t, b); box.append(b);
+  }
+  if (!shown.length) box.append(el("p", "help", "No tickets match that filter."));
+}
+["email", "subject", "body"].forEach((id) => $(id).addEventListener("input", () => { selected = null; document.querySelectorAll(".ticket").forEach((b) => b.classList.remove("sel")); }));
+$("filter").addEventListener("input", (e) => listTickets(e.target.value));
+$("run").onclick = run; drawSteps();
+api("/api/examples").then((list) => {
+  all = list; listTickets("");
+  // Deep link for demos: add &run=E03 to the URL to select and start that ticket.
+  const want = new URLSearchParams(location.search).get("run"), hit = want && list.find((t) => t.id === want);
+  if (hit) { pick(hit, document.querySelector('.ticket[data-id="' + hit.id + '"]')); run(); }
+}).catch(() => setStatus("Could not load the test tickets.", ""));
+</script>
+</body></html>
